@@ -30,3 +30,30 @@ dry-run mode, duplicate-user protection, and input validation.
 
 Tested the script with three sample users. The onboarding verification
 script reported 17 checks passed and 0 failures.
+
+
+
+## Section 4: Backup Automation
+
+Created an automated backup script at `scripts/backup-shared.sh`
+to create compressed backups of the shared team directories and
+company documentation.
+
+Added error handling and cleanup traps to remove incomplete archives
+if a backup fails.
+
+Configured daily automated backups at 02:00 using cron.
+
+Created `scripts/cleanup-backups.sh` to remove backup archives older
+than seven days. The script supports preview mode to check which
+files would be deleted before performing cleanup.
+
+Configured weekly cleanup every Sunday at 03:00.
+
+Backup and cleanup logs are stored separately under `/var/log/`.
+
+Created `verify-backup.sh` to check backup directory permissions,
+scripts, archive contents, cron schedules, and service status.
+
+The Section 4 verification script reported 17 checks passed
+and 0 failures.

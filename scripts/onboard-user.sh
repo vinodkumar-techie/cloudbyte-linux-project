@@ -18,6 +18,9 @@ if [[ "$EUID" -ne 0 ]]; then
 fi
 # Temporary password for newly created users
 TEMP_PASSWORD="ChangeMe123!"
+
+LOG_FILE="/var/log/cloudbyte-onboarding.log"
+
 # Function to create a new user
 create_user() {
     local username="$1"
@@ -54,6 +57,12 @@ create_user() {
     chage -d 0 "$username"
 
     echo "Successfully created user: $username (Group: $group)"
+
+    # Write successful user creation to audit log
+    if [[ "$LOG_ENABLED" == true ]]; then
+        echo "$(date '+%Y-%m-%d %H:%M:%S')  created  $username  $group" >> "$LOG_FILE"
+    fi
+
 }
 # Interactive user creation
 interactive_onboarding() {
@@ -90,6 +99,8 @@ csv_onboarding() {
 CSV_FILE=""
 DRY_RUN=false
 
+LOG_ENABLED=false
+
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --csv)
@@ -100,12 +111,17 @@ while [[ $# -gt 0 ]]; do
             DRY_RUN=true
             shift
             ;;
+        --log)
+            LOG_ENABLED=true
+            shift
+            ;;
         -h|--help)
-            echo "Usage: sudo $0 [--csv FILE] [--dry-run]"
-            echo ""
+            echo "Usage: sudo $0 [--csv FILE] [--dry-run] [--log]"
+	    echo ""
             echo "Options:"
             echo "  --csv FILE   Create users from a CSV file"
             echo "  --dry-run    Preview actions without creating users"
+            echo "  --log        Record successful user creations in audit log"
             echo "  -h, --help   Display this help message"
             exit 0
             ;;

@@ -42,9 +42,9 @@ echo "Searching for backups older than $RETENTION_DAYS days..."
 
 if [[ "$PREVIEW" == true ]]; then
     echo "PREVIEW MODE: The following files would be deleted:"
-    find "$BACKUP_DIR" -type f -name "cloudbyte-backup-*.tar.gz" -mtime +"$RETENTION_DAYS" -print
+    find "$BACKUP_DIR" -type f -name "*.tar.gz" -mtime +"$RETENTION_DAYS" -print
 else
     echo "Deleting old backups..."
-    find "$BACKUP_DIR" -type f -name "cloudbyte-backup-*.tar.gz" -mtime +"$RETENTION_DAYS" -print -delete
+    find "$BACKUP_DIR" -type f -name "*.tar.gz" -mtime +"$RETENTION_DAYS" -print -delete
     echo "Backup cleanup completed."
 fi

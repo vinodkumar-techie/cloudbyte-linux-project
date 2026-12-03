@@ -1,0 +1,35 @@
+# Lima vs EC2 — Differences Log
+
+## 1. Environment
+
+- Lima ran locally on my Apple Silicon Mac.
+- EC2 runs remotely in AWS using Amazon Linux 2023.
+- The EC2 server continues running independently of my laptop.
+
+## 2. Access
+
+- Lima was accessed using `limactl shell cloudbyte`.
+- EC2 is accessed remotely using SSH with the `cloudbyte-ec2` alias.
+
+## 3. File Locations
+
+- The Lima VM accessed my local project through the shared `/host` directory.
+- EC2 uses `/home/ec2-user/cloud-course/linux-project` as its project directory.
+- Scripts and data files must be copied to EC2 when they are needed there.
+
+## 4. Permissions and Backups
+
+- Linux ownership and permissions must be configured on the server where the files are stored.
+- The EC2 backup directory uses `root:admins` ownership and mode `2770`.
+- The setgid permission ensures new files inherit the directory's group.
+
+## 5. Scheduling
+
+- EC2 uses cron through the `crond` service to schedule backups and cleanup.
+- Cron jobs use absolute script paths to avoid problems with working directories.
+
+## 6. Lessons Learned
+
+- Commands must be run on the correct machine: Mac or EC2.
+- A successful local setup does not automatically configure the EC2 server.
+- SSH, SCP, ownership, permissions and absolute paths are important when administering a remote Linux server.

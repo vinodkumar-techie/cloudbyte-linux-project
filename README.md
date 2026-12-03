@@ -57,3 +57,36 @@ scripts, archive contents, cron schedules, and service status.
 
 The Section 4 verification script reported 17 checks passed
 and 0 failures.
+## Section 5: Backup Restoration
+
+Created `scripts/restore-backup.sh` to restore files from previously created backup archives.
+
+Implemented backup restoration as an additional challenge to complement the automated backup and cleanup functionality.
+
+## Section 6: AWS EC2 Deployment
+
+Deployed the CloudByte Linux server to AWS EC2 using Amazon Linux 2023.
+
+Configured SSH access from the local Mac using an SSH alias and a private key.
+
+Recreated the required users, groups, shared directories, ownership, and permissions on the EC2 server.
+
+Transferred project scripts and data files from the local Mac to EC2 using SCP.
+
+Documented the differences between the local Lima environment and the remote EC2 environment in `docs/differences-log.txt`.
+
+Created and ran `verify-ec2.sh` to validate the EC2 deployment. The verification script reported 39 checks passed and 0 failures.
+
+## Section 7: Log Analysis Tools
+
+Created `scripts/log-generator.sh` to generate sample application log entries with four severity levels: INFO, WARN, ERROR, and CRITICAL.
+
+Created `scripts/analyse-logs.sh` to analyse application logs, count severity levels, identify the busiest hour, and list critical events.
+
+Generated reports under `/logs/reports/` and saved scheduled analysis output to `/var/log/cloudbyte-analysis.log`.
+
+Configured cron to run log analysis automatically every hour.
+
+Created `verify-logs.sh` to check the scripts, application log, severity levels, analysis report, and cron configuration.
+
+The Section 7 verification script reported 13 checks passed and 0 failures.

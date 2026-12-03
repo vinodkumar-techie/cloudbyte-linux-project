@@ -90,3 +90,16 @@ Configured cron to run log analysis automatically every hour.
 Created `verify-logs.sh` to check the scripts, application log, severity levels, analysis report, and cron configuration.
 
 The Section 7 verification script reported 13 checks passed and 0 failures.
+## Section 8: System Health Dashboard
+
+Created `scripts/system-health.sh` to monitor system uptime, load, memory, disk usage, CPU-consuming processes, services, and logged-in users.
+
+Implemented health alerts for high disk usage, zombie processes, and inactive monitored services.
+
+Generated timestamped health reports under `/logs/health-reports/` and configured automatic archiving of reports older than seven days.
+
+Configured cron to run the system health dashboard automatically every two hours. Scheduled output is logged to `/var/log/cloudbyte-health.log`.
+
+Created `verify-health.sh` to validate the health monitoring script, report sections, archive directory, cron configuration, and alert status.
+
+The Section 8 verification script reported 14 checks passed and 0 failures.

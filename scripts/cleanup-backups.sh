@@ -1,6 +1,12 @@
 #!/bin/bash
 
+#
 # CloudByte Backup Cleanup Script
+# Author: Vinod Kumar
+# Created: 2026-12-04
+# Purpose: Remove backup archives older than the configured retention period.
+# Usage: sudo bash scripts/cleanup-backups.sh [--preview]
+#
 
 set -eo pipefail
 

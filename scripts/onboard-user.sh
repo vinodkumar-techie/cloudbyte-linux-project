@@ -1,12 +1,14 @@
 #!/bin/bash
 #
 # CloudByte User Onboarding Script
-# Creates Linux user accounts and assigns them to team groups.
-#
+# Author: Vinod Kumar
+# Created: 2026-12-04
+# Purpose: Create Linux user accounts and assign them to team groups.
 # Usage:
-#   sudo ./scripts/onboard-user.sh
-#   sudo ./scripts/onboard-user.sh --csv data/new-hires.csv
-#   sudo ./scripts/onboard-user.sh --dry-run
+#   sudo bash scripts/onboard-user.sh
+#   sudo bash scripts/onboard-user.sh --csv data/new-hires.csv
+#   sudo bash scripts/onboard-user.sh --dry-run
+#   sudo bash scripts/onboard-user.sh --help
 #
 
 set -eo pipefail

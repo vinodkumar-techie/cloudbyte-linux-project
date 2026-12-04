@@ -1,11 +1,11 @@
 #!/bin/bash
 #
 # analyse-logs.sh: Analyse CloudByte application logs.
-# Author: Your Name
-# Created: 2026-12-03
+# Author: Vinod Kumar
+# Created: 2026-12-04
 # Purpose: Summarise log severity levels, identify the busiest hour,
 #          and list critical events.
-# Usage: sudo bash analyse-logs.sh
+# Usage: sudo bash scripts/analyse-logs.sh
 
 set -eo pipefail
 

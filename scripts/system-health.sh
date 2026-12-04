@@ -1,7 +1,11 @@
 #!/bin/bash
-
+#
 # CloudByte System Health Dashboard
-# Collects system metrics, checks services, and generates a health report.
+# Author: Vinod Kumar
+# Created: 2026-12-04
+# Purpose: Monitor system health, check services, and generate health reports.
+# Usage: sudo bash scripts/system-health.sh
+#
 
 set -eo pipefail
 

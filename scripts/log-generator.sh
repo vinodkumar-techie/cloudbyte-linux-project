@@ -1,10 +1,10 @@
 #!/bin/bash
 #
 # log-generator.sh: Simulate CloudByte application log entries.
-# Author: Your Name
-# Created: 2026-12-02
+# Author: Vinod Kumar
+# Created: 2026-12-04
 # Purpose: Append timestamped log entries with different severity levels.
-# Usage: sudo bash log-generator.sh [count]
+# Usage: sudo bash scripts/log-generator.sh [count]
 # Default count: 200
 
 set -eo pipefail

@@ -1,9 +1,61 @@
-# CloudByte Linux Project
+# CloudByte Linux Server Administration Project
 
-A multi-user Linux server for CloudByte Solutions: user and group management,
-automated backups, log analysis, and system health monitoring. Built section by
-section as part of a cloud computing bootcamp.
+## Project Overview
 
+CloudByte is a practical Linux system administration project that demonstrates how to build, configure, automate, deploy, and monitor a multi-user Linux server.
+
+The project was developed using Amazon Linux 2023, Bash scripting, Lima, and AWS EC2. It covers Linux user and group management, file permissions, automated onboarding, backup and restoration, log analysis, system health monitoring, and an integrated administration menu.
+
+The project demonstrates practical Linux administration skills and the automation of routine server management tasks.
+
+## Technical Skills Demonstrated
+
+- Linux server administration (Amazon Linux 2023)
+- User, group, and permission management
+- Bash scripting and automation
+- File ownership, setgid, and sticky-bit permissions
+- Automated backups, cleanup, and restoration
+- Cron job scheduling
+- Linux log generation and analysis
+- System health monitoring and reporting
+- AWS EC2 deployment and SSH configuration
+- File transfer using SCP
+- Automated verification and testing
+- Git and GitHub version control
+- Lima virtual machine management
+
+## Project Structure
+
+```text
+cloudbyte-linux-project/
+├── data/
+│   ├── cloudbyte-users.csv
+│   └── new-hires.csv
+├── docs/
+│   ├── backup-automation-report.md
+│   ├── differences-log.txt
+│   ├── permissions-test-report.md
+│   └── server-setup-log.txt
+├── scripts/
+│   ├── admin-menu.sh
+│   ├── analyse-logs.sh
+│   ├── backup-shared.sh
+│   ├── cleanup-backups.sh
+│   ├── log-generator.sh
+│   ├── onboard-user.sh
+│   ├── restore-backup.sh
+│   └── system-health.sh
+├── verify-backup.sh
+├── verify-ec2.sh
+├── verify-foundations.sh
+├── verify-health.sh
+├── verify-logs.sh
+├── verify-menu.sh
+├── verify-onboarding.sh
+├── verify-permissions.sh
+├── lima-al2023.yaml
+└── README.md
+```
 ## Section 1: Server Foundations
 
 Created the CloudByte server environment on Amazon Linux 2023 using Lima.

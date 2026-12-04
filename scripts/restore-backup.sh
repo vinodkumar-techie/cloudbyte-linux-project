@@ -1,11 +1,11 @@
-
 #!/bin/bash
+#
 # restore-backup.sh: CloudByte interactive restore tool.
-#
-# Lists backup archives, allows the operator to select one,
-# and restores it into a new directory.
-#
+# Author: Vinod Kumar
+# Created: 2026-12-04
+# Purpose: Restore files from a selected CloudByte backup archive.
 # Usage: sudo bash scripts/restore-backup.sh
+#
 
 set -eo pipefail
 

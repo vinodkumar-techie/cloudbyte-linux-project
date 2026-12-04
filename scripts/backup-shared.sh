@@ -1,6 +1,12 @@
 #!/bin/bash
 
+#
 # CloudByte Shared Directory Backup Script
+# Author: Vinod Kumar
+# Created: 2026-12-04
+# Purpose: Create compressed backups of CloudByte shared directories.
+# Usage: sudo bash scripts/backup-shared.sh
+#
 
 set -euo pipefail
 

@@ -103,3 +103,36 @@ Configured cron to run the system health dashboard automatically every two hours
 Created `verify-health.sh` to validate the health monitoring script, report sections, archive directory, cron configuration, and alert status.
 
 The Section 8 verification script reported 14 checks passed and 0 failures.
+
+## Section 9 – Integration and Polish: Admin Menu
+
+Built a central command-line administration menu to bring the CloudByte Linux tools together in one place.
+
+### Admin Menu Features
+
+- Onboard new users using the onboarding script.
+- Run shared-folder backups.
+- Preview backup cleanup safely without deleting files.
+- Generate application logs.
+- Analyse application logs and generate reports.
+- Display system health information.
+
+### Safety and Reliability
+
+- Requires root privileges for administrative operations.
+- Supports `--help` and `-h` without requiring root.
+- Locates the tools directory relative to the menu script.
+- Checks whether each tool exists before executing it.
+- Handles invalid menu choices.
+- Keeps the menu running if an individual tool encounters an error.
+
+### Verification
+
+Added `verify-menu.sh` to test the menu automatically.
+
+Verification result: **8 passed, 0 failed**.
+
+### Files Added
+
+- `scripts/admin-menu.sh` – central administration menu.
+- `verify-menu.sh` – automated Section 9 verification script.
